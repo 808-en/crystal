@@ -1,41 +1,66 @@
-// Initialize SITE_DATA by fetching and parsing data.json
-let SITE_DATA = {
-    alerts: { message: "", enabled: false, expiresAt: 0 },
-    worlds: []
+const SITE_DATA = {
+  "alerts": {
+    "message": "Welcome to Crystal Studios! Current version: 2.4 Beta.",
+    "icon": "fa-solid fa-bullhorn",
+    "enabled": true,
+    "expiresAt": 1882939600000
+  },
+  "worlds": [
+    {
+      "id": "obsidian-ruins",
+      "name": "Obsidian Ruins RPG",
+      "category": "adventure",
+      "icon": "fa-solid fa-dragon",
+      "gradient": "from-fuchsia-900 to-amethyst-950",
+      "tag": "",
+      "tagColor": "",
+      "badge": "Quest-driven",
+      "badgeColor": "bg-fuchsia-950/50 border-fuchsia-800/30 text-fuchsia-400",
+      "desc": "Search for lost Relics and defeat dungeon bosses in our highly themed open-world adventure roleplaying server layout.",
+      "rating": "4.7",
+      "joinCode": "obsidian-ruins",
+      "createdBy": "mr_admin876",
+      "isPlayerMade": false
+    },
+    {
+      "id": "2456",
+      "name": "School Boy Runaway",
+      "category": "survival",
+      "icon": "fa-solid fa-school",
+      "gradient": "from-amber-900 to-orange-950",
+      "tag": "",
+      "tagColor": "",
+      "badge": "Survival",
+      "badgeColor": "bg-amber-950/50 border-amber-800/30 text-amber-400",
+      "desc": " A Wonderful Game Of Teamwork And Hard Work Where You Try And Survive Your Parents. Can You Survive?",
+      "rating": "5.0",
+      "joinCode": "schoolboyranaway",
+      "createdBy": "sticky_tape",
+      "isPlayerMade": true
+    },
+    {
+      "id": "warzone",
+      "name": "WarZone",
+      "category": "survival",
+      "icon": "fa-solid fa-skull",
+      "gradient": "from-emerald-900 to-teal-950",
+      "tag": "",
+      "tagColor": "",
+      "badge": "Survival",
+      "badgeColor": "bg-emerald-950/50 border-emerald-800/30 text-emerald-400",
+      "desc": "Win fame and glory in this military war game. With multiple weapons, tools, ranks, and beautiful maps, this is the perfect shooting game!  COMING JULY 15",
+      "rating": "4.5",
+      "joinCode": "Coming Soon",
+      "createdBy": "Entity1234",
+      "isPlayerMade": false
+    }
+  ]
 };
 
-async function loadSiteData() {
-    try {
-        const response = await fetch('data.json');
-        if (!response.ok) throw new Error(`Failed to load data.json: ${response.statusText}`);
-        const jsonData = await response.json();
-        
-        // Merge the loaded data into SITE_DATA
-        SITE_DATA = {
-            alerts: jsonData.alerts || { message: "", enabled: false, expiresAt: 0 },
-            worlds: jsonData.worlds || []
-        };
-        
-        // Check for local overrides
-        if (localStorage.getItem("cs_local_data")) {
-            try {
-                const localData = JSON.parse(localStorage.getItem("cs_local_data"));
-                Object.assign(SITE_DATA, localData);
-            } catch(e) {
-                console.error("Error loading local data override:", e);
-            }
-        }
-        
-        console.log("Site data loaded successfully from data.json", SITE_DATA);
-    } catch (error) {
-        console.error("Error loading data.json:", error);
-        // Fallback: keep default empty structure
-    }
-}
 
-// Auto-load data when DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadSiteData);
-} else {
-    loadSiteData();
+if (localStorage.getItem("cs_local_data")) {
+    try {
+        const localData = JSON.parse(localStorage.getItem("cs_local_data"));
+        Object.assign(SITE_DATA, localData);
+    } catch(e) { console.error("Error restoration local matrix", e); }
 }
